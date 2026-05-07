@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="4.js"></script>
+</head>
+<body>
+    <h1 id="title">Calculator</h1>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">*</button>
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button onclick="appendNumber('0')">0</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let currentValue = '';
+
+        function appendNumber(num) {
+            currentValue += num;
+            display.textContent = currentValue;
+        }
+
+        function appendOperator(op) {
+            if (currentValue && !currentValue.endsWith(' ')) {
+                currentValue += ' ' + op + ' ';
+                display.textContent = currentValue;
+            }
+        }
+
+        function calculate() {
+            try {
+                currentValue = eval(currentValue.replace(/\s/g, ''));
+                display.textContent = currentValue;
+            } catch {
+                display.textContent = 'Error';
+                currentValue = '';
+            }
+        }
+
+        function clearDisplay() {
+            currentValue = '';
+            display.textContent = '0';
+        }
+    </script>
+</body>
+</html>
